@@ -1,3 +1,6 @@
+<img width="1920" height="1080" alt="Original vs rebuilt, with logo" src="https://github.com/user-attachments/assets/9444401f-2edd-4fbd-9c57-c61a5d3344e0" />
+
+
 # Jumping Take Off
 
 Builds Propeller Arena 1.1 for Mac (Apple Silicon), Mac (Intel), Linux and Windows from your own copy of the game. The builder itself runs on the same four systems. To use it you need the disc image (V1.006) or the folder from the Preflight app, packed or not.
