@@ -95,7 +95,7 @@ static GpG *begin(HDC d) { GpG *g; GdipCreateFromHDC(d, &g); GdipSetSmoothingMod
 static void wash(HDC d, RECT r, DWORD c) { HBRUSH b = CreateSolidBrush(cr(c)); FillRect(d, &r, b); DeleteObject(b); }
 static void paint_panel(HDC d, RECT r) {
     wash(d, r, bg); SetViewportOrgEx(d, 0, -scroll, NULL); GpG *g = begin(d); if (icon) GdipDrawImageRect(g, icon, (float)px(PAD), (float)px(10), (float)px(54), (float)px(54));
-    text(d, BIG, tx, "Jumping Take Off", px(PAD + 68), px(9), px(440), px(32), 0); text(d, SMALL, t2, "Builds Propeller Arena 1.1 from your own copy of the game", px(PAD + 68), px(41), px(440), px(18), 0); text(d, BOLD, tx, "Your copy of the game", px(PAD), px(Y.src - 26), px(300), px(20), 0);
+    text(d, BIG, tx, "Jumping Take Off", px(PAD + 68), px(9), px(440), px(32), 0); text(d, SMALL, t2, "Builds Propeller Arena 1.2 from your own copy of the game", px(PAD + 68), px(41), px(440), px(18), 0); text(d, BOLD, tx, "Your copy of the game", px(PAD), px(Y.src - 26), px(300), px(20), 0);
     if (V.state == S_START) {
         shape(g, px(PAD), px(Y.src), px(CARD), px(Y.srch), px(5), dropc, dash, px(1), 1); GpN *p; GdipCreatePen1(0xFF000000 | t2, (float)px(1.6), 2, &p); const double m = WIDE / 2.; GdipDrawEllipse(g, p, (float)px(m - 11), (float)px(Y.src + 16), (float)px(22), (float)px(22)); GdipDrawEllipse(g, p, (float)px(m - 3), (float)px(Y.src + 24), (float)px(6), (float)px(6)); GdipDeletePen(p);
         text(d, BODY, tx, "Drop your disc image or Preflight folder here", px(PAD), px(Y.src + 46), px(CARD), px(22), DT_CENTER); text(d, SMALL, V.hint_wrong ? bad : t2, V.hint, px(PAD + 10), px(Y.src + 71), px(CARD - 20), px(text_w(SMALL, V.hint) > CARD - 24 ? 36 : 20), DT_CENTER | (text_w(SMALL, V.hint) > CARD - 24 ? DT_WORDBREAK : DT_TOP));

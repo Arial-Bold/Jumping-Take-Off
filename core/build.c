@@ -7,7 +7,7 @@
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
-#define VER "1.1"
+#define VER "1.2"
 typedef struct { uint64_t size; uint8_t hash[32]; char *path; int disc; } Need;
 typedef struct { char kind; int i; uint64_t at, n; } Op;
 typedef struct { char kind; char *path, *to; int mode; uint64_t size; uint8_t hash[32]; uint32_t crc; Op *op; int ops; } Out;      // D folder, L link, O file

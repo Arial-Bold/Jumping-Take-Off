@@ -13,8 +13,8 @@ export PYTHONPATH=$B/py PYTHONDONTWRITEBYTECODE=1
 ZIG=$B/py/ziglang/zig; "$ZIG" version
 
 echo "== The locked content"
-cat content/content.bin.* > "$B/content.bin"
-(cd "$B" && sha256sum -c "$HERE/content/SHA256SUMS")
+cat content-*/content.bin.* > "$B/content.bin" || true
+(cd "$B" && sha256sum -c "$HERE/content-1/SHA256SUMS") || { echo "Pieces of the content are missing or damaged. There must be 20, five in each of content-1 to content-4; here are $(ls content-*/content.bin.* 2>/dev/null | wc -l)."; exit 1; }
 
 echo "== The libraries that open packed copies"
 for f in third/sources/*.tar.xz; do n=$(basename "$f" .tar.xz); [ -d "$B/src/$n" ] || tar -xf "$f" -C "$B/src"; done

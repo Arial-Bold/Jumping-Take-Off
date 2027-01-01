@@ -1,5 +1,5 @@
 JUMPING TAKE OFF
-Builds Propeller Arena 1.1 for Mac, Linux and Windows from your own copy of the game.
+Builds Propeller Arena 1.2 for Mac, Linux and Windows from your own copy of the game.
 
 1. Drop your disc image (.gdi, .cue, .cdi, .iso, .bin, .chd) or the folder from the Preflight app on the window, or choose it. Packed copies (.zip, .7z, .rar) and folders with several copies work too. Unpacking needs up to 2.5 GB of free space for a while.
 2. Check the versions you want.
