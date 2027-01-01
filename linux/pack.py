@@ -32,7 +32,7 @@ shutil.copy(here+'/AppImage licence.txt',app+'/licences/'); shutil.copy(here+'/.
 shutil.copy(content,app+'/content.bin'); shutil.copy(icon,app+'/icon.png'); shutil.copy(here+'/../READ ME.txt',app+'/READ ME.txt'); shutil.copy(here+'/AppRun',app+'/AppRun'); os.chmod(app+'/AppRun',0o755)
 for n in ('.DirIcon','jumping-take-off.png'): os.symlink('icon.png',app+'/'+n)
 open(app+'/jumping-take-off.desktop','w').write('[Desktop Entry]\nType=Application\nName=Jumping Take Off\nComment=Builds Propeller Arena from your own copy\nExec=AppRun\nIcon=jumping-take-off\nTerminal=false\nCategories=Game;\nStartupWMClass=jumping-take-off\n')
-one=out+'/Jumping Take Off Linux.AppImage'; st=out+'/st'; sq=out+'/sq'
+one=out+'/Jumping-Take-Off-Linux-v%s.AppImage'%open(here+'/../version.txt').read().strip(); st=out+'/st'; sq=out+'/sq'
 subprocess.run([zig,'cc','-target','x86_64-linux-musl','-static','-O2','-s','-DRUNTIME="%s/runtime"'%here,here+'/one_file.c','-o',st],check=True)
 subprocess.run(['mksquashfs',app,sq,'-comp','zstd','-Xcompression-level','19','-noappend','-all-root','-quiet','-no-progress'],check=True,stdout=subprocess.DEVNULL); h=bytearray(open(st,'rb').read()); h[8:11]=b'AI\x02'
 with open(one,'wb') as f: f.write(h); f.write(open(sq,'rb').read())
