@@ -1,0 +1,8 @@
+#!/bin/sh
+# starts the builder with the GTK that comes along
+if [ -n "$APPIMAGE_EXTRACT_AND_RUN" ]; then if [ -n "$PA_TMPDIR" ]; then TMPDIR=$PA_TMPDIR; export TMPDIR; else unset TMPDIR; fi; fi; unset TARGET_APPIMAGE APPIMAGE_EXTRACT_AND_RUN PA_TMPDIR
+H=$(dirname "$(readlink -f "$0")"); export JTO_HERE="$H"
+T="${XDG_RUNTIME_DIR:-/tmp}/jumping-take-off-$(id -u)"; mkdir -p "$T" && sed "s|@HERE@|$H|" "$H/lib/loaders.cache" > "$T/loaders.cache" && export GDK_PIXBUF_MODULE_FILE="$T/loaders.cache"
+export XDG_DATA_DIRS="$H/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" GSK_RENDERER=cairo GTK_USE_PORTAL=1 GIO_MODULE_DIR="$H/lib/none" GTK_EXE_PREFIX="$H" GTK_PATH= GTK_IM_MODULE=
+unset GTK_THEME GTK_MODULES
+exec "$H/Jumping Take Off" "$@"
