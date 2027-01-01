@@ -1,0 +1,21 @@
+JUMPING TAKE OFF
+Builds Propeller Arena 1.1 for Mac, Linux and Windows from your own copy of the game.
+
+1. Drop your disc image (.gdi, .cue, .cdi, .iso, .bin, .chd) or the folder from the Preflight app on the window, or choose it. Packed copies (.zip, .7z, .rar) and folders with several copies work too. Unpacking needs up to 2.5 GB of free space for a while.
+2. Check the versions you want.
+3. Press Build. It takes about a minute and needs about 0.7 GB of free space for each version.
+
+The finished games need no other files. Your copy is only read, never changed.
+
+ON ANOTHER COMPUTER
+The Mac versions come as .zip files when you build them on Windows or Linux. Open them on the Mac with a double click.
+
+GOOD TO KNOW
+- The builder makes the songs from your disc, all at one loudness. The restored art, the new planes, pilots and voices and the game's program for each system are included in the builder, encrypted. The files on your disc are the key to them.
+- It needs the complete disc of Propeller Arena (V1.006, 11 September 2001). A copy that was made smaller, or whose files were changed, isn't recognized.
+- Propeller Arena belongs to Sega. This is a fan project that Sega has nothing to do with. The games you build are for yourself: please don't pass them on.
+
+FIRST START
+- Mac: open it with a right click, then Open. On newer versions of macOS: double click, then System Settings, Privacy & Security, Open Anyway.
+- Windows: if SmartScreen shows up, choose More info, then Run anyway.
+- Linux: allow the file to run (Properties, or chmod +x), then open it.
