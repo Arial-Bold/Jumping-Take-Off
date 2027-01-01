@@ -60,7 +60,9 @@ You don't need your disc image or the builder again. If a new version doesn't st
 
 - Ray traced shadows and reflections on supported graphics cards
 - Widescreen and ultrawide, up to 120 fps, and HDR
-- 5.1 surround sound
+- 5.1 surround sound, on a full 5.1 system or as spatial audio on headphones
+  - **Mac:** made for AirPods, with head tracking on macOS 14 or later
+  - **Windows, Linux and Steam Deck:** works with ordinary headphones. On Windows, it can also use Windows' own Spatial Sound, such as Dolby Atmos or DTS, if that's turned on
 - Online cross-play with Dreamcast and GameCube
 - Button icons that match your controller, plus mouse and keyboard
 - Restored textures, made from the game's own art
