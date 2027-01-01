@@ -35,7 +35,7 @@ static void places(void) {
 }
 static void arrange(void) {
     places(); const int s = V.state, start = s == S_START, pick = s <= S_READY, work = s == S_BUILDING; const double in = PAD + 14, right = WIDE - PAD - 14;
-    lab(L_TITLE, 1, "Jumping Take Off", PAD + 62, TOP + 5, 440, 28, BIG, INK, LEFT); lab(L_SUB, 1, "Builds Propeller Arena 1.2 from your own copy of the game", PAD + 62, TOP + 31, 440, 17, SMALL, GRAY, LEFT); lab(L_COPY, 1, "Your Copy of the Game", PAD, Y.src - 23, 300, 17, BOLD, INK, LEFT);
+    lab(L_TITLE, 1, "Jumping Take Off", PAD + 62, TOP + 5, 440, 28, BIG, INK, LEFT); lab(L_SUB, 1, "Builds Propeller Arena " VER " from your own copy of the game", PAD + 62, TOP + 31, 440, 17, SMALL, GRAY, LEFT); lab(L_COPY, 1, "Your Copy of the Game", PAD, Y.src - 23, 300, 17, BOLD, INK, LEFT);
     lab(L_DROP, start, "Drop your disc image or Preflight folder here", PAD, Y.src + 52, CARD, 18, BODY, INK, CENTER); lab(L_HINT, start, V.hint, PAD + 16, Y.src + 72, CARD - 32, 32, SMALL, V.hint_wrong ? RED : GRAY, CENTER); but(B_CHOOSE, start, 1, "Choose…", WIDE / 2., Y.src + 122, 1);
     lab(L_SRC, !start, V.source, in + 32, Y.src + 9, 340, 17, BODY, INK, LEFT); lab(L_SRC2, !start, V.source_sub, in + 32, Y.src + 26, 380, 16, SMALL, GRAY, LEFT); but(B_CHANGE, s == S_READY, 1, "Change…", right, Y.src + ROWH / 2., 0);
     lab(L_LIST, 1, V.list_title, PAD, Y.head - 3, 300, 17, BOLD, INK, LEFT); but(B_ALL, V.all_shown, 1, V.all, WIDE - PAD, Y.head + 5, 0); double sx = -1, sy = 0; if (V.source_icon == I_BUSY && !start) { sx = in; sy = Y.src; }

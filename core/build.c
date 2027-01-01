@@ -7,7 +7,9 @@
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
-#define VER "1.2"
+#ifndef VER
+#error "VER comes from version.txt"
+#endif
 typedef struct { uint64_t size; uint8_t hash[32]; char *path; int disc; } Need;
 typedef struct { char kind; int i; uint64_t at, n; } Op;
 typedef struct { char kind; char *path, *to; int mode; uint64_t size; uint8_t hash[32]; uint32_t crc; Op *op; int ops; } Out;      // D folder, L link, O file
@@ -54,10 +56,12 @@ static int raw(Builder *b, uint64_t at, uint8_t *to, uint64_t n) {
 static int hex(const char *s, uint8_t *to) { for (int i = 0; i < 32; i++) { unsigned v; if (sscanf(s + 2 * i, "%2x", &v) != 1) return -1; to[i] = (uint8_t)v; } return 0; }
 static int manifest(Builder *b) {                                 // the lines that make/pack.py wrote
     uint8_t h[16]; if (raw(b, 0, h, 16) || memcmp(h, "JTOSTORE", 8)) return -1; const uint64_t n = le64(h + 8); if (n > 64u << 20 || !(b->man = malloc((size_t)n + 1)) || raw(b, 16, (uint8_t *)b->man, n)) return -1;
-    b->man[n] = 0; int songs = 0, left = 0; Version *v = NULL; Out *o = NULL; int room = 0;
+    b->man[n] = 0; int songs = 0, left = 0; Version *v = NULL; Out *o = NULL; int room = 0; int skip = 0;
     for (char *l = b->man, *e; *l; l = e + 1) {
         if (!(e = strchr(l, '\n'))) return -1; *e = 0; unsigned long long x, y, z; char s[65]; int at = 0, i, m, c; unsigned crc;
         if (left) { if (sscanf(l + 1, "%d %llu %llu", &i, &x, &y) != 3) return -1; o->op[o->ops - left] = (Op){*l, i, x, y}; left--; continue; }
+        if (*l == 'P') skip = !strncmp(l, "P wf", 4);                   // the installed Windows files: only for games that update themselves
+        if (skip) continue;
         switch (*l) {
         case 'F': if (sscanf(l, "F %llu %64s %n", &x, s, &at) != 2 || !at) return -1; { Need *q = realloc(b->need, (size_t)(b->needs + 1) * sizeof *q); if (!q) return -1; b->need = q; q += b->needs++; q->size = x; q->path = l + at; q->disc = -1; if (hex(s, q->hash)) return -1; } break;
         case 'R': if (sscanf(l, "R %llu", &x) != 1) return -1; b->fir = x; break;
@@ -167,7 +171,7 @@ static int zip_head(FILE *f, int end, const Out *o, const char *top, uint32_t at
     return fwrite(h, 1, (size_t)(p - h), f) != (size_t)(p - h) || fwrite(name, 1, n, f) != n ? JTO_WRITE : 0;
 }
 static int zip(Job *j, const Version *v, const char *path) {
-    FILE *f = sys_open(path, "wb+"); if (!f) return JTO_WRITE; static const char top[] = "Propeller Arena " VER; int r = 0; uint64_t done = 0; uint32_t *at = calloc((size_t)v->n + 1, 4), *data = calloc((size_t)v->n + 1, 4); uint64_t pos = 0; if (!at || !data) r = JTO_WRITE;
+    FILE *f = sys_open(path, "wb+"); if (!f) return JTO_WRITE; static const char top[] = "Propeller Arena"; int r = 0; uint64_t done = 0; uint32_t *at = calloc((size_t)v->n + 1, 4), *data = calloc((size_t)v->n + 1, 4); uint64_t pos = 0; if (!at || !data) r = JTO_WRITE;
     for (int i = 0; i < v->n && !r; i++) { const Out *o = v->o + i; at[i] = (uint32_t)pos; r = zip_head(f, 0, o, top, 0); pos += 30 + strlen(top) + 1 + strlen(o->path) + (o->kind == 'D'); data[i] = (uint32_t)pos; if (r) break; if (o->kind == 'O') { r = put(j, o, f, &done, v->size); pos += o->size; } else if (o->kind == 'L') { const size_t n = strlen(o->to); if (fwrite(o->to, 1, n, f) != n) r = JTO_WRITE; pos += n; } }
     const uint32_t dir = (uint32_t)pos; for (int i = 0; i < v->n && !r; i++) { r = zip_head(f, 1, v->o + i, top, at[i]); pos += 46 + strlen(top) + 1 + strlen(v->o[i].path) + (v->o[i].kind == 'D'); }
     uint8_t h[22], *p = h; le(&p, 0x06054B50, 4); le(&p, 0, 4); le(&p, (uint64_t)v->n, 2); le(&p, (uint64_t)v->n, 2); le(&p, pos - dir, 4); le(&p, dir, 4); le(&p, 0, 2); if (!r && (fwrite(h, 1, 22, f) != 22 || fflush(f))) r = JTO_WRITE;
@@ -194,7 +198,8 @@ static int version(Job *j, int k, const char *folder, int bundles, char name[128
     } else {
         if (mac) r = zip(j, v, tmp);
         else { r = loose(j, v->o, tmp, &done, v->size); if (!r) { say(j, NULL, "done"); say(j, k == V_WINDOWS ? "Checking the finished installer" : "Checking the finished app", ""); done = 0; r = back(j, v->o, tmp, &done, v->size); } }
-        if (!r) r = move(tmp, folder, k == V_MAC_ARM ? "Propeller Arena Mac (Apple Silicon)" : k == V_MAC_INTEL ? "Propeller Arena Mac (Intel)" : k == V_LINUX ? "Propeller Arena " VER : "Propeller Arena " VER " Setup", mac ? ".zip" : k == V_LINUX ? ".AppImage" : ".exe", name);
+        // the version is in the names of what is only opened once; the game itself (app, AppImage) has none, because it updates itself
+        if (!r) r = move(tmp, folder, k == V_MAC_ARM ? "Propeller Arena " VER " Mac (Apple Silicon)" : k == V_MAC_INTEL ? "Propeller Arena " VER " Mac (Intel)" : k == V_LINUX ? "Propeller Arena" : "Propeller Arena " VER " Setup", mac ? ".zip" : k == V_LINUX ? ".AppImage" : ".exe", name);
         if (r) sys_delete(tmp);
     }
     if (!r) { part(j, 1); say(j, NULL, "OK"); } return r;

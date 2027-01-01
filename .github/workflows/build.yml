@@ -44,3 +44,20 @@ jobs:
           archive: false
           if-no-files-found: error
           retention-days: 3
+
+  draft-release:
+    name: Draft release
+    needs: [mac-and-windows, linux]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write                  # to make the draft; nobody else sees it until you press Publish
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+          skip-decompress: true        # the Mac zips stay zips
+      - run: bash release.sh ${{ github.ref_name != github.event.repository.default_branch && 'check' || '' }}        # on other branches only the checks
+        env:
+          GH_TOKEN: ${{ github.token }}
