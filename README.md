@@ -56,10 +56,6 @@ The finished game needs no other files. Your copy is only read, never changed.
 - Upgraded secret characters and a brand new team, Wunderwaffle
 - Retro Mode, which brings back the original look
 
-## How it works
-
-The builder checks your disc, makes the songs from it, and puts them together with the game for each system. The new programs, restored art, and added planes, pilots and voices are included in encrypted form. The files on your disc are the key that opens them.
-
 ## First launch
 
 The builder isn't signed, so your computer will warn you the first time.
