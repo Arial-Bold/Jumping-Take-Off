@@ -3,47 +3,79 @@
 
 # Jumping Take Off
 
-Builds Propeller Arena 1.1 for Mac (Apple Silicon), Mac (Intel), Linux and Windows from your own copy of the game. The builder itself runs on the same four systems. To use it you need the disc image (V1.006) or the folder from the Preflight app, packed or not.
+**Build Propeller Arena 1.1 for your computer from your own copy of the game.**
 
-## Put it on GitHub
+Propeller Arena was finished for the Dreamcast in 2001 and never released. Jumping Take Off turns your copy into an enhanced game for Mac, Windows, Linux and Steam Deck.
 
-1. Make a new, empty repository on GitHub (without a README).
-2. Put this folder there. With GitHub Desktop: File > Add Local Repository > this folder > "create a repository" > Commit > Publish. In a terminal, in this folder:
+## Download
 
-       git init -b main
-       git add .
-       git commit -m "Jumping Take Off 1.1"
-       git remote add origin ADDRESS_OF_YOUR_REPOSITORY
-       git push -u origin main
+Get the builder for your computer from this repository's **Releases** page.
 
-The folder `.github` must come along. Finder hides it; Command-Shift-Period shows it. No file is over GitHub's limits, so Git LFS isn't needed.
-
-## Build the four builders
-
-Actions > Build > Run workflow. Each finished run lists four files at the bottom of its page:
-
-- `Jumping Take Off Mac (Apple Silicon).zip`
-- `Jumping Take Off Mac (Intel).zip`
-- `Jumping Take Off Linux.AppImage`
-- `Jumping Take Off Windows.exe`
-
-They are kept for 3 days (`retention-days` in `.github/workflows/build.yml`), because together they take about 430 MB. The workflow makes no release.
-
-One at a time, on a Linux computer: `bash build.sh mac-arm` (or `mac-intel`, `windows`, `linux`). The result is in `dist`. Linux needs Ubuntu 22.04 and the packages named in `build.yml`.
-
-## What is in here
-
-| Folder | |
+| Your computer | File |
 |---|---|
-| `core` | reads the disc, opens packed copies, makes the songs, puts the games together |
-| `ui` | what the window says and does, and the Linux window |
-| `mac`, `windows`, `linux` | the windows and the packaging for each system |
-| `content` | everything the builder adds to the player's files, in one encrypted file cut into five |
-| `third` | libraries by others, with their licences |
-| `icon` | the icon |
+| Mac with Apple chip, macOS 11 or later | Jumping Take Off Mac (Apple Silicon).zip |
+| Mac with Intel chip, macOS 10.14 or later | Jumping Take Off Mac (Intel).zip |
+| Windows 10 or 11 | Jumping Take Off Windows.exe |
+| Linux, 64-bit, Ubuntu 22.04 or similar and later | Jumping Take Off Linux.AppImage |
 
-**The encrypted file** holds the finished 1.1 programs for all four systems and the added art, pilots, voices and other additions. It can only be opened with a matching copy of the game: the key is worked out from two large files on the disc, and isn't stored here. It holds no songs and no whole file from the disc; the builder takes those from the player's copy. But the programs are made from the game's decompiled code, and the changed pictures and models still contain small original pieces. The GitHub build doesn't open it, it only packs it into the builders. A new version of the game needs a new encrypted file, which can't be made from this folder.
+## What you need
 
-The builders are not signed with a paid certificate. Mac: open once, then System Settings > Privacy & Security > Open Anyway. Windows: More info > Run anyway.
+Your own complete copy of Propeller Arena **V1.006** (September 11, 2001), as either:
 
-`third/sources` holds libarchive 3.7.2, XZ Utils 5.4.5, zlib 1.3 and bzip2 1.0.8 with Ubuntu 24.04's security fixes, and libchdr. `linux/runtime` is the AppImage project's starter. The build downloads the compiler (Zig, from PyPI), Pillow (also from PyPI) and rcodesign (from GitHub, checked against its checksum).
+- a disc image: `.gdi`, `.cue`, `.cdi`, `.iso`, `.bin` or `.chd`
+- the folder from the Preflight app
+
+Packed copies (`.zip`, `.7z`, `.rar`) work as they are. **The game's disc and music are not included.**
+
+## Build your game
+
+1. **Add your copy.** Drop it on the window, or choose it.
+2. **Pick your versions.** Mac (Apple Silicon), Mac (Intel), Linux, Windows, or all four. Any computer can build all of them.
+3. **Press Build.** It usually takes about a minute. Open Show Details to follow along.
+
+Each version needs about 0.7 GB of free space. Packed copies need up to 2.5 GB more while they're being unpacked.
+
+The finished game needs no other files. Your copy is only read, never changed.
+
+## What you get
+
+| Version | What it builds |
+|---|---|
+| Mac | An app. Built on Windows or Linux, it comes as a `.zip` to open on the Mac. |
+| Windows | One Setup `.exe` |
+| Linux and Steam Deck | One AppImage |
+
+## What's in the game
+
+- Ray traced shadows and reflections on supported graphics cards
+- Widescreen and ultrawide, up to 120 fps, and HDR
+- 5.1 surround sound
+- Online cross-play with Dreamcast and GameCube
+- Button icons that match your controller, plus mouse and keyboard
+- Restored textures, made from the game's own art
+- Upgraded secret characters and a brand new team, Wunderwaffle
+- Retro Mode, which brings back the original look
+
+## How it works
+
+The builder checks your disc, makes the songs from it, and puts them together with the game for each system. The new programs, restored art, and added planes, pilots and voices are included in encrypted form. The files on your disc are the key that opens them.
+
+## First launch
+
+The builder isn't signed, so your computer will warn you the first time.
+
+- **Mac:** open it once, then go to System Settings > Privacy & Security > Open Anyway. On older versions of macOS, right-click it and choose Open.
+- **Windows:** choose More info > Run anyway.
+- **Linux:** allow the file to run as a program in its Properties, then open it.
+
+## If something goes wrong
+
+- **My copy isn't recognized.** It has to be the complete V1.006 disc. Copies that were shrunk or changed won't work.
+- **Not enough space.** Free some up, or build fewer versions at once.
+- **Something else?** Open an issue with your system, your graphics card and what happened. If the game itself has the problem, attach its `log.txt`.
+
+## Credits and legal
+
+An unofficial fan project, not affiliated with or endorsed by SEGA. Propeller Arena and Dreamcast belong to their owners. The games you build are for your own use, so please don't pass them on.
+
+The textures were enlarged with an AI upscaler, then matched back to the original colors and shapes. Licenses for the libraries used are in the `third` folder.
